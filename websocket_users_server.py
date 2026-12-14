@@ -8,8 +8,8 @@ async def echo(websocket: websockets.ServerConnection):
         print(f'Получено сообщение от пользователя: {message}')
         response = f'Сообщение пользователя: {message}'
 
-        for _ in range(5):
-            await websocket.send(response)
+        for i in range(5):
+            await websocket.send(f'{i + 1} {response}')
 
 
 async def main():
