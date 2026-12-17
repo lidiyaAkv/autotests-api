@@ -5,7 +5,11 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="52be9d83-6868-4dc3-b8a8-7685f615d691" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/httpx_get_user_me.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/httpx_create_user.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/httpx_delete_user.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/httpx_get_user.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/tools/__init__.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/tools/fakers.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
