@@ -14,11 +14,28 @@ class UpdateUserRequestDict(TypedDict):
     firstName: str | None
     middleName: str | None
 
+class User(TypedDict):
+    """
+    Описание структуры пользователя.
+    """
+    id: str
+    email: str
+    lastName: str
+    firstName: str
+    middleName: str
+
+class GetUserResponseDict(TypedDict):
+    """
+    Описание структуры ответа на получение пользователя.
+    """
+    user: User
+
 
 class PrivateUsersClient(APIClient):
     """
     Клиент для работы с /api/v1/users
     """
+
     def get_me_api(self) -> Response:
         """
         Метод получения текущего пользователя.
@@ -54,6 +71,9 @@ class PrivateUsersClient(APIClient):
         :return: Ответ от сервера в виде объекта httpx.Response
         """
         return self.delete(f'/api/v1/users/{user_id}')
+
+    def get_user(self, user_id: str) -> GetUserResponseDict:
+        return self.get_user_api(user_id).json()
 
 def get_private_users_client(user: AuthenticationUserDict) -> PrivateUsersClient:
     """

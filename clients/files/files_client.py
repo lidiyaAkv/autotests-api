@@ -16,10 +16,26 @@ class CreateFileRequestDict(TypedDict):
     upload_file: str
 
 
+class File(TypedDict):
+    """
+    Описание структуры файла.
+    """
+    id: str
+    url: str
+    filename: str
+    directory: str
+
+class CreateFileResponseDict(TypedDict):
+    """
+    Описание структуры ответа создания файла.
+    """
+    file: File
+
 class FilesClient(APIClient):
     """
     Клиент для работы с /api/v1/files
     """
+
     def get_file_api(self, file_id: str) -> Response:
         """
         Метод получения файла.
@@ -50,6 +66,11 @@ class FilesClient(APIClient):
             data=request,
             files={"upload_file": open(request["upload_file"], "rb")}
         )
+
+    def create_file(self, request: CreateFileRequestDict) -> CreateFileResponseDict:
+        response = self.create_file_api(request)
+        return response.json()
+
 
 def get_files_client(user: AuthenticationUserDict) -> FilesClient:
     """
