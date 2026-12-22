@@ -2,6 +2,7 @@ from typing import TypedDict
 from httpx import Response
 
 from clients.client import APIClient
+from clients.private_http_builder import get_private_http_client, AuthenticationUserDict
 
 
 class UpdateUserRequestDict(TypedDict):
@@ -18,7 +19,7 @@ class PrivateUsersClient(APIClient):
     """
     Клиент для работы с /api/v1/users
     """
-    def get_user_me_api(self) -> Response:
+    def get_me_api(self) -> Response:
         """
         Метод получения текущего пользователя.
 
@@ -53,3 +54,11 @@ class PrivateUsersClient(APIClient):
         :return: Ответ от сервера в виде объекта httpx.Response
         """
         return self.delete(f'/api/v1/users/{user_id}')
+
+def get_private_users_client(user: AuthenticationUserDict) -> PrivateUsersClient:
+    """
+    Функция создаёт экземпляр PrivateUsersClient с уже настроенным HTTP-клиентом.
+
+    :return: Готовый к использованию PrivateUsersClient.
+    """
+    return PrivateUsersClient(client=get_private_http_client(user=user))

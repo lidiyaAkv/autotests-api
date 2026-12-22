@@ -4,6 +4,8 @@ from clients.client import APIClient
 
 from typing import TypedDict
 
+from clients.private_http_builder import AuthenticationUserDict, get_private_http_client
+
 
 class CreateFileRequestDict(TypedDict):
     """
@@ -48,3 +50,11 @@ class FilesClient(APIClient):
             data=request,
             files={"upload_file": open(request["upload_file"], "rb")}
         )
+
+def get_files_client(user: AuthenticationUserDict) -> FilesClient:
+    """
+    Функция создаёт экземпляр FilesClient с уже настроенным HTTP-клиентом.
+
+    :return: Готовый к использованию FilesClient.
+    """
+    return FilesClient(client=get_private_http_client(user=user))
