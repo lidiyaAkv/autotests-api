@@ -1,10 +1,12 @@
-from pydantic import BaseModel, EmailStr, Field
+from pydantic import BaseModel, EmailStr, Field, ConfigDict
 
 
 class UserSchema(BaseModel):
     """
     Описание модели пользователя.
     """
+    model_config = ConfigDict(populate_by_name=True)
+
     id: str
     email: EmailStr
     last_name: str = Field(alias='lastName')
@@ -16,6 +18,8 @@ class CreateUserRequestSchema(BaseModel):
     """
     Описание модели запроса на создание пользователя.
     """
+    model_config = ConfigDict(populate_by_name=True)
+
     email: EmailStr
     password: str
     last_name: str = Field(alias='lastName')
