@@ -1,34 +1,36 @@
 from clients.courses.courses_client import get_courses_client, CreateCourseRequestDict
-from clients.files.files_client import get_files_client, CreateFileRequestDict
-from clients.private_http_builder import AuthenticationUserDict
-from clients.users.public_users_client import get_public_users_client, CreateUserRequestDict
+from clients.files.files_client import get_files_client
+from clients.files.files_schema import CreateFileRequestSchema
+from clients.private_http_builder import AuthenticationUserSchema
+from clients.users.public_users_client import get_public_users_client
+from clients.users.users_schema import CreateUserRequestSchema
 from tools.fakers import get_random_email
 
 # получаем httpx.Client для неавторизованного пользователя
 public_users_client = get_public_users_client()
 
 # создаем пользователя
-create_users_request = CreateUserRequestDict(
+create_users_request = CreateUserRequestSchema(
     email=get_random_email(),
     password='string',
-    lastName='string',
-    firstName='string',
-    middleName='string'
+    last_name='string',
+    first_name='string',
+    middle_name='string'
 )
 create_user_response = public_users_client.create_user(create_users_request)
 
 # получаем httpx.Client для авторизованного пользователя
 # фактически авторизуемся с данными созданного пользователя
-authentication_user = AuthenticationUserDict(
-    email=create_users_request['email'],
-    password=create_users_request['password'],
+authentication_user = AuthenticationUserSchema(
+    email=create_users_request.email,
+    password=create_users_request.password,
 )
 
 # получаем httpx.Client для файлового апи с данными авторизованного пользователя
 files_client = get_files_client(authentication_user)
 
 # создаем новый файл на сервере
-create_file_request = CreateFileRequestDict(
+create_file_request = CreateFileRequestSchema(
     filename='image.png',
     directory='courses',
     upload_file='./testdata/files/image.png'
@@ -46,8 +48,8 @@ create_course_request = CreateCourseRequestDict(
     maxScore=200,
     minScore=10,
     estimatedTime='2 weeks',
-    createdByUserId=create_user_response['user']['id'],
-    previewFileId=create_file_response['file']['id'],
+    createdByUserId=create_user_response.user.id,
+    previewFileId=create_file_response.file.id,
 )
 create_course_response = courses_client.create_course(create_course_request)
 print('Create course data:', create_course_response)
