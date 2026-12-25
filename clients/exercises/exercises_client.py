@@ -33,7 +33,7 @@ class ExercisesClient(APIClient):
         """
         Метод создания задания.
 
-        :param request: Словарь с title, courseId, maxScore, minScore, orderIndex, description, estimatedTime.
+        :param request: Pydantic модель с title, courseId, maxScore, minScore, orderIndex, description, estimatedTime.
         :return: Ответ от сервера в виде объекта httpx.Response
         """
         return self.post('/api/v1/exercises', json=request.model_dump(by_alias=True))
@@ -43,7 +43,7 @@ class ExercisesClient(APIClient):
         Метод обновления задания.
 
         :param exercise_id: Идентификатор задания.
-        :param request: Словарь с title, maxScore, minScore, orderIndex, description, estimatedTime.
+        :param request: Pydantic модель с title, maxScore, minScore, orderIndex, description, estimatedTime.
         :return: Ответ от сервера в виде объекта httpx.Response
         """
         return self.patch(f'/api/v1/exercises/{exercise_id}', json=request.model_dump(by_alias=True))
