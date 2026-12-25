@@ -39,24 +39,24 @@ print('Create file data:', create_file_response)
 
 create_course_request = CreateCourseRequestSchema(
     title='Pytest',
-    maxScore=200,
-    minScore=10,
+    max_score=200,
+    min_score=10,
     description='This is a test course',
-    estimatedTime='3 weeks',
-    previewFileId=create_file_response.file.id,
-    createdByUserId=create_user_response.user.id,
+    estimated_time='3 weeks',
+    preview_file_id=create_file_response.file.id,
+    created_by_user_id=create_user_response.user.id
 )
 create_course_response = courses_client.create_course(create_course_request)
 print('Create course data:', create_course_response)
 
 create_exercise_request = CreateExerciseRequestSchema(
     title='Fixtures',
-    courseId=create_course_response.course.id,
-    maxScore=15,
-    minScore=5,
-    orderIndex=3,
+    course_id=create_course_response.course.id,
+    max_score=15,
+    min_score=5,
+    order_index=3,
     description='Practice writing fixtures',
-    estimatedTime='1 day'
+    estimated_time='1 day'
 )
 create_exercise_response = exercises_client.create_exercise(create_exercise_request)
 print('Create exercise data:', create_exercise_response)
